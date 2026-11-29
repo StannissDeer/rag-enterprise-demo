@@ -1,0 +1,19 @@
+{
+  "_comment": "Role-based access mapping used by scripts/ingest_all.py. Roles: Employee, HR, IT, Manager. Manager can see everything.",
+  "roles": ["Employee", "HR", "IT", "Manager"],
+  "documents": {
+    "employee_handbook.md":               {"department": "HR",      "allowed_roles": ["Employee", "HR", "IT", "Manager"]},
+    "leave_holiday_policy.md":            {"department": "HR",      "allowed_roles": ["Employee", "HR", "IT", "Manager"]},
+    "remote_work_policy.md":              {"department": "HR",      "allowed_roles": ["Employee", "HR", "IT", "Manager"]},
+    "expense_reimbursement_policy.md":    {"department": "Finance", "allowed_roles": ["Employee", "HR", "IT", "Manager"]},
+    "salary_bands_compensation_2026.pdf": {"department": "HR",      "allowed_roles": ["HR", "Manager"]},
+    "performance_review_guidelines.md":   {"department": "HR",      "allowed_roles": ["HR", "Manager"]},
+    "it_security_policy.md":              {"department": "IT",      "allowed_roles": ["IT", "Manager"]},
+    "incident_response_runbook.md":       {"department": "IT",      "allowed_roles": ["IT", "Manager"]},
+    "q3_2026_budget_summary.pdf":         {"department": "Finance", "allowed_roles": ["Manager"]}
+  },
+  "demo_upload": {
+    "_comment": "Not ingested by ingest_all.py. Uploaded live during the demo via the Streamlit UI.",
+    "parental_leave_policy_2026.pdf":     {"department": "HR",      "allowed_roles": ["Employee", "HR", "IT", "Manager"]}
+  }
+}
