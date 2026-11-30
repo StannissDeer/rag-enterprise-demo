@@ -113,6 +113,9 @@ docker compose down -v   # also deletes them; run step 5 again afterwards
 | `Cannot reach Ollama at http://localhost:11434` | Start the Ollama app; check with `ollama list`. |
 | `model 'bge-m3' not found` | `ollama pull bge-m3` |
 | `Connection refused` on port 6333 or 6379 | Docker is not running, or the containers are stopped: `docker compose up -d`. |
+| `Conflict. The container name "/rag-qdrant" is already in use` | The containers already run from another copy of the repo. Use those, or remove them first: `docker rm -f rag-qdrant rag-redis` (the vectors stay in the volume). |
 | Port already in use | Another program uses 6333, 6379, 8000 or 8501. Stop it, or change the port in `docker-compose.yml` / `.env`. |
 | First answer takes 30 s or more | The LLM is loading on CPU. Later answers are faster. |
+| `pip install` fails with `OSError: [WinError 3]` and a hint about *Long Path support* | The clone is in a deep folder and a file inside the Streamlit package exceeds Windows' 260-character path limit. Clone to a short path such as `C:\dev\rag-enterprise-demo`, or [enable long paths](https://pip.pypa.io/warnings/enable-long-paths). |
+| `py` is not recognized | Open a new terminal after installing Python, or use the full path to `python.exe`. |
 | Docker Desktop crashes at start with `The file cannot be accessed by the system` on a `.sock` file | Known on some Windows builds. Workaround: install Docker Engine inside WSL Ubuntu (`sudo apt install docker.io docker-compose-v2`) and run `docker compose up -d` there; the ports are still reachable from Windows at `localhost`. |
