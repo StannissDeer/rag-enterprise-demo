@@ -41,7 +41,7 @@ CACHE_MAX_PER_ROLE: int = _int("CACHE_MAX_PER_ROLE", 500)
 
 # --- Retrieval ---
 TOP_K: int = _int("TOP_K", 4)
-MIN_RETRIEVAL_SCORE: float = _float("MIN_RETRIEVAL_SCORE", 0.45)
+MIN_RETRIEVAL_SCORE: float = _float("MIN_RETRIEVAL_SCORE", 0.40)
 
 # --- Chunking (characters, not tokens: 1800 chars is about 450 tokens) ---
 CHUNK_SIZE: int = _int("CHUNK_SIZE", 1800)
