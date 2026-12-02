@@ -78,7 +78,7 @@ python scripts/test_rbac.py
 ### 6. Start the API
 
 ```powershell
-uvicorn app.api:app --port 8000
+uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
 Check <http://localhost:8000/health>: all three services should be `true`.
@@ -110,7 +110,8 @@ docker compose down -v   # also deletes them; run step 5 again afterwards
 
 | Symptom | Fix |
 |---|---|
-| `Cannot reach Ollama at http://localhost:11434` | Start the Ollama app; check with `ollama list`. |
+| `Cannot reach Ollama at http://127.0.0.1:11434` | Start the Ollama app; check with `ollama list`. |
+| Every answer, even a cache hit, takes about 2 s more than expected | A URL in your `.env` uses `localhost`. On Windows that tries IPv6 first and waits ~2 s per request. Use `127.0.0.1` for `OLLAMA_URL`, `QDRANT_URL`, `REDIS_URL` and `API_URL` (as in `.env.example`), and start the API with `--host 127.0.0.1`. |
 | `model 'bge-m3' not found` | `ollama pull bge-m3` |
 | `Connection refused` on port 6333 or 6379 | Docker is not running, or the containers are stopped: `docker compose up -d`. |
 | `Conflict. The container name "/rag-qdrant" is already in use` | The containers already run from another copy of the repo. Use those, or remove them first: `docker rm -f rag-qdrant rag-redis` (the vectors stay in the volume). |
